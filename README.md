@@ -13,8 +13,8 @@ Inquadra uno dei due QR Code con la fotocamera del tuo dispositivo. I link vengo
 
 | 🌐 Versione Web / PWA (Desktop, iOS & Android) | 🤖 Scarica ultimo APK (Android) |
 | :---: | :---: |
-| ![QR Web App](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://TUO_USERNAME.github.io/TUO_REPO/) | ![QR Android APK](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com/TUO_USERNAME/TUO_REPO/releases/download/latest/Case-404-latest.apk) |
-| **[Apri nel Browser](https://TUO_USERNAME.github.io/TUO_REPO/)** *(Ctrl + Click per nuova scheda)* | **[Download Diretto APK](https://github.com/TUO_USERNAME/TUO_REPO/releases/download/latest/Case-404-latest.apk)** |
+| ![QR Web App](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://orientamentobarsanti.github.io/case-404/) | ![QR Android APK](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com/orientamentobarsanti/case-404/releases/download/latest/Case-404-latest.apk) |
+| **[Apri nel Browser](https://orientamentobarsanti.github.io/case-404/)** *(Ctrl + Click per nuova scheda)* | **[Download Diretto APK](https://github.com/orientamentobarsanti/case-404/releases/download/latest/Case-404-latest.apk)** |
 
 > **Nota su GitHub:** Per policy di sicurezza, GitHub blocca l'apertura automatica in una nuova scheda dai file Markdown. Per non chiudere il repository, fai **Click con la rotellina del mouse** oppure **Ctrl + Click** (Mac: `Cmd + Click`) sul link *Apri nel Browser*.
 >
