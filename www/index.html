@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#161b22">
+  <title>Case #404 // Micro-Mystery</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top-bar">
+      <div class="case-title">
+        <span class="status-dot"></span>
+        <h1>CASE #404 - GIOCO 5C INFORMATICA ITI E. BARSANTI</h1>
+      </div>
+      <div class="header-actions">
+        <button id="install-btn" class="btn-small hidden">Installa App</button>
+        <button id="reset-btn" class="btn-small" title="Ricomincia">↺</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-target="chat-view">💬 Terminale</button>
+      <button class="tab-btn" data-target="cards-view">🗂️ Schede (<span id="evidence-count">1</span>)</button>
+    </nav>
+
+    <main id="chat-view" class="view active">
+      <div id="chat-messages" class="chat-container"></div>
+      <div id="chat-choices" class="choices-container"></div>
+    </main>
+
+    <main id="cards-view" class="view">
+      <div class="cards-header">
+        <p>Esamina i reperti raccolti per scoprire le contraddizioni.</p>
+      </div>
+      <div id="cards-grid" class="cards-grid"></div>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

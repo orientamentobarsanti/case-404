@@ -1,0 +1,19 @@
+{
+  "name": "Case #404 - Micro Mystery",
+  "short_name": "Case #404",
+  "description": "Un thriller investigativo via chat e indizi.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#161b22",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+name: Build Web PWA & Native WebView APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  # 0. Popola automaticamente Username e Nome Repo nei QR Code del README.md
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sostituisci URLs nel README.md dinamicalmente
+        run: |
+          OWNER="${{ github.repository_owner }}"
+          REPO="${{ github.event.repository.name }}"
+          
+          # Sostituisce qualsiasi https://<utente>.github.io/<repo>/ con quello corrente
+          sed -i -E "s|https://[^/]+\.github\.io/[^/)]+/|https://${OWNER}.github.io/${REPO}/|g" README.md
+          
+          # Sostituisce qualsiasi https://github.com/<utente>/<repo>/releases/ con quello corrente
+          sed -i -E "s|https://github\.com/[^/]+/[^/]+/releases/|https://github.com/${OWNER}/${REPO}/releases/|g" README.md
+
+      - name: Commit di aggiornamento README se ci sono cambiamenti
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          if [[ -n $(git status -s README.md) ]]; then
+            git add README.md
+            git commit -m "docs: aggiorna automaticamente URL e QR Code nel README"
+            git push
+          fi
+
+  # 1. Pubblica la versione Web + Service Worker su GitHub Pages
+  deploy-pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload www artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './www'
+
+      - name: Deploy su GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  # 2. Genera un wrapper Android WebView puro e compila l'APK
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Crea uno scheletro minimale di progetto android
+        run: |
+          mkdir -p android-build/app/src/main/java/io/github/case404
+          mkdir -p android-build/app/src/main/res/values
+          mkdir -p android-build/app/src/main/assets/www
+
+          # Copia i file del gioco negli assets dell'APK
+          cp -r www/* android-build/app/src/main/assets/www/
+
+          # settings.gradle
+          cat << 'EOF' > android-build/settings.gradle
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "Case404"
+          include ':app'
+          EOF
+
+          # build.gradle (root)
+          cat << 'EOF' > android-build/build.gradle
+          plugins {
+              id 'com.android.application' version '8.2.2' apply false
+          }
+          EOF
+
+          # gradle.properties
+          cat << 'EOF' > android-build/gradle.properties
+          android.useAndroidX=true
+          org.gradle.jvmargs=-Xmx2048m
+          EOF
+
+          # app/build.gradle
+          cat << 'EOF' > android-build/app/build.gradle
+          plugins {
+              id 'com.android.application'
+          }
+          android {
+              namespace 'io.github.case404'
+              compileSdk 34
+              defaultConfig {
+                  applicationId "io.github.case404"
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 1
+                  versionName "1.0"
+              }
+              buildTypes {
+                  debug {
+                      minifyEnabled false
+                  }
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+          EOF
+
+          # AndroidManifest.xml
+          cat << 'EOF' > android-build/app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application
+                  android:allowBackup="true"
+                  android:label="Case #404"
+                  android:theme="@android:style/Theme.NoTitleBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          # MainActivity.java (WebView a schermo intero che carica www/index.html locale)
+          cat << 'EOF' > android-build/app/src/main/java/io/github/case404/MainActivity.java
+          package io.github.case404;
+
+          import android.app.Activity;
+          import android.graphics.Color;
+          import android.os.Bundle;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class MainActivity extends Activity {
+              private WebView webView;
+
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  getWindow().setStatusBarColor(Color.parseColor("#161b22"));
+                  getWindow().setNavigationBarColor(Color.parseColor("#0d1117"));
+
+                  webView = new WebView(this);
+                  webView.setBackgroundColor(Color.parseColor("#0d1117"));
+                  WebSettings settings = webView.getSettings();
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
+                  settings.setAllowFileAccess(true);
+                  settings.setAllowContentAccess(true);
+
+                  webView.setWebViewClient(new WebViewClient());
+                  setContentView(webView);
+
+                  webView.loadUrl("file:///android_asset/www/index.html");
+              }
+
+              @Override
+              public void onBackPressed() {
+                  if (webView.canGoBack()) {
+                      webView.goBack();
+                  } else {
+                      super.onBackPressed();
+                  }
+              }
+          }
+          EOF
+
+      - name: Build APK con Gradle
+        run: |
+          cd android-build
+          gradle wrapper --gradle-version 8.5
+          ./gradlew assembleDebug
+
+      - name: Rinomina APK con l'ultimo fissato filename
+        run: |
+          cp android-build/app/build/outputs/apk/debug/app-debug.apk ./Case-404-latest.apk
+
+      - name: Publish APK su "latest" GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "Latest Build (Auto-Updated)"
+          body: "Ultima build automatica generata dal commit ${{ github.sha }}."
+          files: ./Case-404-latest.apk
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
