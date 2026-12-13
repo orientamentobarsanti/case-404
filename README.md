@@ -12,8 +12,8 @@ Inquadra uno dei due QR Code con la fotocamera del tuo dispositivo. I link vengo
 
 | 🌐 Versione Web / PWA (Desktop, iOS & Android) | 🤖 Scarica ultimo APK (Android) |
 | :---: | :---: |
-| ![QR Web App](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://TUO_USERNAME.github.io/TUO_REPO/) | ![QR Android APK](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com/TUO_USERNAME/TUO_REPO/releases/download/latest/Case-404-latest.apk) |
-| <a href="https://TUO_USERNAME.github.io/TUO_REPO/" target="_blank" rel="noopener noreferrer">Apri nel Browser</a> | <a href="https://github.com/TUO_USERNAME/TUO_REPO/releases/download/latest/Case-404-latest.apk" target="_blank" rel="noopener noreferrer">Download Diretto APK</a> |
+| ![QR Web App](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://orientamentobarsanti.github.io/case-404/) | ![QR Android APK](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com/orientamentobarsanti/case-404/releases/download/latest/Case-404-latest.apk) |
+| <a href="https://orientamentobarsanti.github.io/case-404/" target="_blank" rel="noopener noreferrer">Apri nel Browser</a> | <a href="https://github.com/orientamentobarsanti/case-404/releases/download/latest/Case-404-latest.apk" target="_blank" rel="noopener noreferrer">Download Diretto APK</a> |
 
 > **Installazione PWA (iOS / Android):** Apri il link Web su Safari o Chrome e seleziona **"Aggiungi a schermata Home"** oppure **"Installa App"** per avviare il gioco a schermo intero e utilizzarlo offline.
 
