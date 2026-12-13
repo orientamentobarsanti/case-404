@@ -53,7 +53,7 @@ const EVIDENCE_DB = {
 const STORY = {
   start: {
     messages: [
-      { type: 'system', text: 'GRUPPO SEGRETO // DETECTIVE DELLA 5ª C' },
+      { type: 'system', text: 'GRUPPO SEGRETO // DETECTIVE' },
       { type: 'npc', sender: 'Leo (Capogruppo)', text: 'Ehi! Il Prof. Rossi è furioso: qualcuno ha rubato la verifica di Mate dal suo PC ieri pomeriggio e minaccia di annullare la gita se non salta fuori il colpevole! Leggi la prima scheda e dimmi cosa facciamo.' }
     ],
     unlock: ['briefing'],

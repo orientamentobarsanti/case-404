@@ -61,7 +61,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-  # 2. Genera un wrapper Android WebView puro e compila l'APK
+ # 2. Genera un wrapper Android WebView puro e compila l'APK
   build-apk:
     runs-on: ubuntu-latest
     steps:
@@ -73,6 +73,27 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+
+      - name: Genera icone Android da icon.svg
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin
+
+          # Modifica questo percorso se icon.svg si trova altrove (es. www/icon.svg)
+          SVG_PATH="www/icon.svg"
+
+          declare -A SIZES=(
+            ["mipmap-mdpi"]=48
+            ["mipmap-hdpi"]=72
+            ["mipmap-xhdpi"]=96
+            ["mipmap-xxhdpi"]=144
+            ["mipmap-xxxhdpi"]=192
+          )
+
+          for dir in "${!SIZES[@]}"; do
+            size=${SIZES[$dir]}
+            mkdir -p "android-build/app/src/main/res/$dir"
+            rsvg-convert -w "$size" -h "$size" "$SVG_PATH" -o "android-build/app/src/main/res/$dir/ic_launcher.png"
+          done
 
       - name: Crea uno scheletro minimale di progetto android
         run: |
@@ -143,13 +164,14 @@ jobs:
           }
           EOF
 
-          # AndroidManifest.xml
+          # AndroidManifest.xml (aggiunto android:icon="@mipmap/ic_launcher")
           cat << 'EOF' > android-build/app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <application
                   android:allowBackup="true"
+                  android:icon="@mipmap/ic_launcher"
                   android:label="Case #404"
                   android:theme="@android:style/Theme.NoTitleBar">
                   <activity
