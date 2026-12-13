@@ -1,5 +1,6 @@
 # 🕵️‍♂️ Case #404 — Micro-Mystery Game
-<p><strong style="color: #1f6feb;">Progetto classe 5C Informatica Liceo Tecnologico E. Barsanti</strong></p>
+
+![Progetto](https://img.shields.io/badge/Progetto-Classe_5C_Liceo_Tecnologico_E._Barsanti-1f6feb?style=for-the-badge)
 
 Un gioco investigativo testuale basato su chat e schede indizio, progettato con approccio **mobile-first** e adattivo per schermi desktop.  
 L'applicazione è installabile su smartphone sia come **Progressive Web App (PWA)** tramite Service Worker, sia come **APK Android nativo** compilato automaticamente tramite GitHub Actions senza dipendenze esterne.
@@ -13,8 +14,10 @@ Inquadra uno dei due QR Code con la fotocamera del tuo dispositivo. I link vengo
 | 🌐 Versione Web / PWA (Desktop, iOS & Android) | 🤖 Scarica ultimo APK (Android) |
 | :---: | :---: |
 | ![QR Web App](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://TUO_USERNAME.github.io/TUO_REPO/) | ![QR Android APK](https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com/TUO_USERNAME/TUO_REPO/releases/download/latest/Case-404-latest.apk) |
-| <a href="https://TUO_USERNAME.github.io/TUO_REPO/" target="_blank" rel="noopener noreferrer">Apri nel Browser</a> | <a href="https://github.com/TUO_USERNAME/TUO_REPO/releases/download/latest/Case-404-latest.apk" target="_blank" rel="noopener noreferrer">Download Diretto APK</a> |
+| **[Apri nel Browser](https://TUO_USERNAME.github.io/TUO_REPO/)** *(Ctrl + Click per nuova scheda)* | **[Download Diretto APK](https://github.com/TUO_USERNAME/TUO_REPO/releases/download/latest/Case-404-latest.apk)** |
 
+> **Nota su GitHub:** Per policy di sicurezza, GitHub blocca l'apertura automatica in una nuova scheda dai file Markdown. Per non chiudere il repository, fai **Click con la rotellina del mouse** oppure **Ctrl + Click** (Mac: `Cmd + Click`) sul link *Apri nel Browser*.
+>
 > **Installazione PWA (iOS / Android):** Apri il link Web su Safari o Chrome e seleziona **"Aggiungi a schermata Home"** oppure **"Installa App"** per avviare il gioco a schermo intero e utilizzarlo offline.
 
 ---
